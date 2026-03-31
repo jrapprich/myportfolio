@@ -1,26 +1,31 @@
-/// <reference types="node" />  // 👈 keep this if you use TypeScript
+/// <reference types="node" />
 
 import { defineConfig } from 'vitepress'
 
-const isProd = process.env.NODE_ENV === 'production'
-
-// ⚠️ make sure this matches your repo name exactly
 const repoName = 'myportfolio'
 
 export default defineConfig({
-  title: 'Portfolio',
-  description: 'A VitePress Site',
+  title: 'Joshua Rapprich',
+  description: 'Experimental media, sound, and systems',
 
-  // GitHub Pages project site: https://<user>.github.io/<repo>/
-  base: '/myportfolio/',
+  // GitHub Pages base
+  base: `/${repoName}/`,
 
   themeConfig: {
     nav: [
-      // ❌ no BASE_URL here, just plain paths
-      { text: 'Home',  link: '/' },
-      { text: 'about', link: '/about/' },
-      { text: 'works', link: '/works/' },
-    ],
+      {
+        text: 'Works',
+        link: '/works/'
+      },
+      {
+        text: 'About',
+        link: '/about/'
+      },
+      {
+        text: 'Email',
+        link: 'mailto:jrapprich@hfk-bremen.de'
+      }
+    ]
   },
 
   head: [
@@ -29,8 +34,9 @@ export default defineConfig({
       {
         rel: 'stylesheet',
         href:
-          'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans&family=IBM+Plex+Serif&display=swap'
+          'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap'
       }
     ]
   ]
 })
+
