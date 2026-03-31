@@ -5,14 +5,14 @@ import { defineConfig } from 'vitepress'
 const isProd = process.env.NODE_ENV === 'production'
 
 // ⚠️ make sure this matches your repo name exactly
-const repoName = 'my-awsome-portfolio'
+const repoName = 'myportfolio'
 
 export default defineConfig({
   title: 'Portfolio',
   description: 'A VitePress Site',
 
   // GitHub Pages project site: https://<user>.github.io/<repo>/
-  base: isProd ? `/${repoName}/` : '/',
+  base: '/myportfolio/',
 
   themeConfig: {
     nav: [
