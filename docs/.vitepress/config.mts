@@ -5,6 +5,7 @@ import { defineConfig } from 'vitepress'
 const repoName = 'myportfolio'
 
 export default defineConfig({
+  lang: 'en-US',
   title: 'Joshua Rapprich',
   description: 'Experimental media, sound, and systems',
 
@@ -39,4 +40,3 @@ export default defineConfig({
     ]
   ]
 })
-
