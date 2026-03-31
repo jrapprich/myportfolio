@@ -1,14 +1,18 @@
-# (Un)usable Utensils
+# different perspectives
 ## Joshua Rapprich
 
 
 
 ## Abstract
-This project is a design-oriented exploration of consumer goods. It examines the relationship between form and function through the use of concrete, highlighting how products lose their original functionality when their shape is altered. At the same time, the project engages in material research, testing the possibilities and limitations of concrete as a medium for shaping objects. 
+Diese Arbeit ist auf Grundlage einer Aufgabenstellung in dem Kurs "Gestaltungsprozesse 2", an der Hochschule für Künste Bremen, entstanden, in der es darum ging, an einen vorher bestimmten Ort zu gehen und diesen in zehn verschiedenen Perspektiven darzustellen. 
+In diesem Fall handelt es sich um die Stadthalle Bremen (früher "ÖVB Arena Bremen"). Zunächst habe ich Fotografien unterschiedlicher Stellen der Stadthalle angefertigt und diese anschließend mithilfe der Midas-KI in Python, in 16bit-Depthmaps umgewandelt. Daraufhin habe ich diese in Adobe Illustrator nachgezeichnet und in Adobe InDesign zu einem fertigen Plakat zusammengestellt, um alle zehn Perspektiven auf einen Blick sichtbar zu machen. 
 
-The project began with a desire to work with concrete, without a clear awareness of its properties and limitations. It soon became evident why concrete is rarely used for everyday consumer products: its weight even in small objects, its tendency to crumble and shed material, its brittleness when dropped, and the impracticality of placing it at delicate surfaces. Precisely these constraints, however, made the material compelling to apply to familiar objects - objects that lose many of their advantages simply through the choice of concrete. This led to a process of exploration and redesign, testing how objects can be reshaped to be cast in concrete while simultaneously questioning their inherent functionality. 
+![Bild](./oevb1.png)
 
- The objects were first designed in Autodesk Fusion, then 3D-printed and cast in silicone-molds, which were subsequently used for concrete casting. 
- 
+![Bild](./oevb2.png)
+
+![Bild](./oevb3.png)
+
+
 
 
