@@ -6,54 +6,52 @@
     <Carousel
       :slides="slides"
       :autoplay="true"
-      :interval="4500"
+      :interval="5000"
       :loop="true"
     />
 
-    <div
-      class="bg-gray-100 w-full p-6 rounded-2xl border border-gray-300"
-    >
-      <a
-        v-for="card in cards"
-        :key="card.slug"
-        :href="withBase(card.route)"
-        class="group flex flex-col sm:flex-row w-full mb-6 rounded-xl overflow-hidden border border-gray-300 bg-white shadow-sm 
-               transition-all duration-300 hover:shadow-lg hover:scale-[1.02] focus:outline-none focus:ring-2 
-               focus:ring-gray-400"
-      >
-        <div
-          class="w-full sm:w-1/5 min-w-[160px] max-w-[240px] h-48 sm:h-auto flex-shrink-0 object-center"
-        >
-          <img
-            v-if="card.image"
-            :src="card.image"
-            alt="cover image"
-            class="w-full h-full p-4 object-cover"
-          />
-          <div
-            v-else
-            class="w-full h-full bg-gray-300 flex items-center justify-center text-gray-500"
-          >
-            No Image
-          </div>
-        </div>
+    <div class="rounded-2xl border border-gray-300 bg-gray-100 p-4 md:p-6">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-sm uppercase tracking-[0.18em] text-gray-500">
+          Selected Works
+        </h2>
+      </div>
 
-        <div class="flex-1 p-4 sm:p-6 flex flex-col justify-between">
-          <div>
-            <h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
-              {{ card.title }}
-            </h2>
-            <h3 class="text-sm font-medium text-gray-600 mb-3">
-              {{ card.name }}
-            </h3>
-            <p
-              class="text-gray-700 text-sm leading-snug line-clamp-3 group-hover:line-clamp-none transition-all duration-300"
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <a
+          v-for="card in cards"
+          :key="card.slug"
+          :href="withBase(card.route)"
+          class="group overflow-hidden rounded-xl border border-gray-300 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-400"
+        >
+          <div class="aspect-[4/3] w-full bg-gray-100">
+            <img
+              v-if="card.image"
+              :src="card.image"
+              alt="cover image"
+              class="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.01]"
+            />
+            <div
+              v-else
+              class="flex h-full w-full items-center justify-center text-sm text-gray-500"
             >
-              {{ card.excerpt }}
+              No Image
+            </div>
+          </div>
+
+          <div class="p-4">
+            <p class="mb-2 text-[11px] uppercase tracking-[0.18em] text-gray-500">
+              {{ card.name }}
+            </p>
+            <h3 class="text-base font-semibold leading-snug text-gray-900 md:text-lg">
+              {{ card.title }}
+            </h3>
+            <p class="mt-2 text-sm leading-6 text-gray-700">
+              {{ truncateText(card.excerpt, 110) }}
             </p>
           </div>
-        </div>
-      </a>
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -86,6 +84,7 @@ const markdownFiles = import.meta.glob('../../../works/**/index.md', {
   as: 'raw',
   eager: true,
 })
+
 const imageFiles = import.meta.glob('../../../works/**/cover.{jpg,jpeg,png,webp}', {
   eager: true,
   import: 'default',
@@ -129,14 +128,30 @@ for (const path in markdownFiles) {
   })
 }
 
+cards.value.sort((a, b) => a.title.localeCompare(b.title))
+
 function truncateText(text: string, maxLength = 120) {
   if (!text) return ''
   if (text.length <= maxLength) return text
   return text.slice(0, maxLength).trim() + '…'
 }
 
+const featuredSlugs = [
+  'unusable-utensils',
+]
+
+const featuredCards = computed(() => {
+  const featured = featuredSlugs
+    .map(slug => cards.value.find(card => card.slug === slug))
+    .filter((card): card is Card => Boolean(card))
+
+  const remaining = cards.value.filter(card => !featuredSlugs.includes(card.slug))
+
+  return [...featured, ...remaining].slice(0, 5)
+})
+
 const slides = computed<Slide[]>(() =>
-  cards.value.map(card => ({
+  featuredCards.value.map(card => ({
     title: card.title,
     name: card.name,
     excerpt: truncateText(card.excerpt, 120),
@@ -145,13 +160,4 @@ const slides = computed<Slide[]>(() =>
   }))
 )
 </script>
-
-<style scoped>
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-</style>
 
