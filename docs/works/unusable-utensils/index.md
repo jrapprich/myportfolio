@@ -11,4 +11,9 @@ The project began with a desire to work with concrete, without a clear awareness
  The objects were first designed in Autodesk Fusion, then 3D-printed and cast in silicone-molds, which were subsequently used for concrete casting. 
  
 
+![Bild](./Bild1.png)
+
+![Bild](./Bild2.png)
+
+![Bild](./Bild3.png)
 
